@@ -1,5 +1,6 @@
 .recherche {
   margin-bottom: 20px;
+  position: relative;
 }
 
 .recherche-input {
@@ -19,4 +20,20 @@
 
 .recherche-input::placeholder {
   color: #b2bec3;
+}
+
+.recherche-effacer {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #b2bec3;
+  font-size: 1rem;
+}
+
+.recherche-effacer:hover {
+  color: #2c3e50;
 }

@@ -22,4 +22,4 @@ function StatReseau({ lignes }) {
   );
 }
 
-export default StatReseau;
+export default StatReseau;  

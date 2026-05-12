@@ -37,3 +37,18 @@
     margin-right: 12px;
   }
 }
+.aucun-resultat {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 1rem;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+.compteur-recherche {
+  text-align: right;
+  color: #b2bec3;
+  font-size: 0.85rem;
+  margin: -10px 0 10px 0;
+}
