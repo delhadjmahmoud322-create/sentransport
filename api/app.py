@@ -1,5 +1,5 @@
 import json
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 app = Flask(__name__)
@@ -9,32 +9,87 @@ CORS(app)
 with open("lignes_ddd.json", "r", encoding="utf-8") as f:
     lignes = json.load(f)
 
-
+# ----------------------------
+# ROUTE ACCUEIL
+# ----------------------------
 @app.route("/")
 def accueil():
     return jsonify({
         "message": "Bienvenue sur l'API SenTransport !",
-        "endpoints": ["/lignes", "/lignes/<id>"]
+        "endpoints": ["/lignes", "/lignes/<id>", "/arrets", "/stats", "/lignes/recherche?q="]
     })
 
-
+# ----------------------------
+# LISTE DES LIGNES
+# ----------------------------
 @app.route("/lignes")
 def get_lignes():
     return jsonify(lignes)
 
-
+# ----------------------------
+# UNE LIGNE PAR ID
+# ----------------------------
 @app.route("/lignes/<int:ligne_id>")
 def get_ligne(ligne_id):
-    ligne = next(
-        (ligne for ligne in lignes if ligne["id"] == ligne_id),
-        None
-    )
+    ligne = next((l for l in lignes if l["id"] == ligne_id), None)
 
     if ligne is None:
         return jsonify({"erreur": "Ligne non trouvée"}), 404
 
     return jsonify(ligne)
 
+# =========================================================
+# EXERCICE 1 : TOUS LES ARRETS SANS DOUBLONS
+# =========================================================
+@app.route("/arrets")
+def get_arrets():
+    tous_arrets = set()  # set = supprime automatiquement les doublons
 
+    for ligne in lignes:
+        for arret in ligne["listeArrets"]:
+            tous_arrets.add(arret)
+
+    return jsonify(list(tous_arrets))
+
+
+# =========================================================
+# EXERCICE 2 : STATISTIQUES
+# =========================================================
+@app.route("/stats")
+def get_stats():
+    total_lignes = len(lignes)
+
+    total_arrets = sum(ligne["arrets"] for ligne in lignes)
+
+    ligne_max = max(lignes, key=lambda l: l["arrets"])
+
+    return jsonify({
+        "total_lignes": total_lignes,
+        "total_arrets": total_arrets,
+        "ligne_max_arrets": {
+            "numero": ligne_max["numero"],
+            "arrets": ligne_max["arrets"]
+        }
+    })
+
+
+# =========================================================
+# EXERCICE 3 : RECHERCHE DE LIGNES
+# =========================================================
+@app.route("/lignes/recherche")
+def rechercher_lignes():
+    q = request.args.get("q", "").lower()
+
+    resultats = [
+        ligne for ligne in lignes
+        if q in ligne["depart"].lower() or q in ligne["arrivee"].lower()
+    ]
+
+    return jsonify(resultats)
+
+
+# ----------------------------
+# LANCEMENT DU SERVEUR
+# ----------------------------
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
