@@ -92,5 +92,22 @@
       "HLM",
       "Sandaga"
     ]
-  }
+  },
+  {
+  "id": 7,
+  "numero": "33",
+  "depart": "Fann",
+  "arrivee": "Liberte 6",
+  "arrets": 9,
+  "listeArrets": ["Fann", "Point E", "Liberte 5", "Liberte 6"]
+},
+{
+  "id": 8,
+  "numero": "44",
+  "depart": "HLM",
+  "arrivee": "Medina",
+  "arrets": 7,
+  "listeArrets": ["HLM Grand Yoff", "HLM", "Fass", "Medina"]
+}
+  
 ]

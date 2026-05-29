@@ -5,6 +5,8 @@ import Recherche from './Recherche';
 import LigneBus from './LigneBus';
 import DetailLigne from './DetailLigne';
 import Footer from './Footer';
+import Carte from './Carte';
+
 
 function App() {
   const [recherche, setRecherche] = useState("");
@@ -15,7 +17,10 @@ function App() {
   const [erreur, setErreur] = useState(null);
 
   // Charger les données au démarrage
-  useEffect(() => {
+// Fonction de chargement réutilisable
+function chargerLignes() {
+  setChargement(true);
+  setErreur(null);
   fetch("http://localhost:5000/lignes")
     .then(response => {
       if (!response.ok) {
@@ -31,6 +36,11 @@ function App() {
       setErreur(error.message || "Connexion refusée");
       setChargement(false);
     });
+}
+
+// Appel au démarrage
+useEffect(() => {
+  chargerLignes();
 }, []);
 
   const lignesFiltrees = lignes.filter(l =>
@@ -40,12 +50,19 @@ function App() {
   );
 
   function handleClickLigne(ligne) {
-    if (ligneSelectionnee && ligneSelectionnee.id === ligne.id) {
-      setLigneSelectionnee(null);
-    } else {
-      setLigneSelectionnee(ligne);
-    }
+  if (ligneSelectionnee && ligneSelectionnee.id === ligne.id) {
+    setLigneSelectionnee(null);
+  } else {
+    fetch(`http://localhost:5000/lignes/${ligne.id}`)
+      .then(response => response.json())
+      .then(data => {
+        setLigneSelectionnee(data);
+      })
+      .catch(error => {
+        console.error("Erreur chargement détails :", error);
+      });
   }
+}
     
     if (chargement) {
     return (
@@ -86,6 +103,12 @@ function App() {
               setNbRecherches(n => n + 1);
             }}
               />
+              <button
+                      className="bouton-recharger"
+                      onClick={chargerLignes}
+                    >
+                      🔄 Recharger
+              </button>
               {nbRecherches > 0 && (
                 <p className="compteur-recherche">
                   Vous avez effectué {nbRecherches} recherche{nbRecherches > 1 ? 's' : ''}
@@ -111,6 +134,7 @@ function App() {
           />
         ))}
         {ligneSelectionnee && <DetailLigne ligne={ligneSelectionnee} />}
+        <Carte /> 
       </main>
       <Footer />
     </div>

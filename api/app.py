@@ -9,6 +9,17 @@ CORS(app)
 with open("lignes_ddd.json", "r", encoding="utf-8") as f:
     lignes = json.load(f)
 
+# Charger les arrêts depuis le fichier JSON (Nécessaire pour le Lab 6)
+try:
+    with open("arrets.json", "r", encoding="utf-8") as f:
+        arrets = json.load(f)   
+except (json.JSONDecodeError, FileNotFoundError):
+    arrets = []
+
+@app.route("/arrets")
+def get_arrets():
+    return jsonify(arrets)    
+
 # ----------------------------
 # ROUTE ACCUEIL
 # ----------------------------
@@ -39,10 +50,10 @@ def get_ligne(ligne_id):
     return jsonify(ligne)
 
 # =========================================================
-# EXERCICE 1 : TOUS LES ARRETS SANS DOUBLONS
+# EXERCICE 1 : TOUS LES ARRETS SANS DOUBLONS (Renommé pour éviter le conflit)
 # =========================================================
-@app.route("/arrets")
-def get_arrets():
+@app.route("/arrets/liste")
+def get_arrets_liste():
     tous_arrets = set()  # set = supprime automatiquement les doublons
 
     for ligne in lignes:

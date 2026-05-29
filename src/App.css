@@ -75,3 +75,18 @@
   font-family: monospace;
   font-size: 0.9rem;
 }
+.bouton-recharger {
+  display: block;
+  margin: 0 auto 16px auto;
+  padding: 8px 20px;
+  background-color: #0a6e31;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.bouton-recharger:hover {
+  background-color: #085a28;
+}
